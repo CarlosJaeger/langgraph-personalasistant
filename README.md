@@ -8,7 +8,7 @@ Proyecto base para un asistente personal por dominios. Recibe un solo input del 
 - Ejecuta un grafo LangGraph por dominio.
 - Devuelve una respuesta final en `result`.
 
-## Arquitectura (alto nivel)
+## Arquitectura 
 - `app/main.py`: FastAPI y bootstrap del orquestador.
 - `agent/core/orchestrator/graph.py`: orquestador principal (router + ejecucion de dominio).
 - `agent/core/llm.py`: cliente OpenAI y helper `llm_json`.
@@ -49,7 +49,7 @@ python -m uvicorn app.main:app --reload
 ```
 curl -s -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
-  -d '{"user_id":"carlos","text":"Como esta el clima hoy en Santiago?","channel":"api"}'
+  -d '{"user_id":"user","text":"Como esta el clima hoy en Santiago?","channel":"api"}'
 ```
 
 ## Extender con nuevos dominios
