@@ -2,7 +2,7 @@ from typing import TypedDict, Dict, Any, Optional
 from langgraph.graph import StateGraph, END
 from pydantic import ValidationError
 
-from agent.core.llm import llm_json
+from agent.llms.open_ai import fast_llm_call
 from agent.domains.weather.prompts import WEATHER_PARSE_PROMPT
 from agent.domains.weather.schema import WeatherEntities, WeatherParse
 from agent.domains.weather.tools.geocode import geocode_location
@@ -23,7 +23,7 @@ def _normalize_entities(route: Dict[str, Any]) -> WeatherEntities:
 
 def parse_node(state: WeatherState) -> WeatherState:
     try:
-        data = llm_json(WEATHER_PARSE_PROMPT.format(text=state["text"]))
+        data = fast_llm_call(WEATHER_PARSE_PROMPT.format(text=state["text"]))
         print("LLM weather parse data:", data)
         parsed = WeatherParse(**data)
         state["route"] = {
@@ -39,8 +39,6 @@ def parse_node(state: WeatherState) -> WeatherState:
 
 def validate_node(state: WeatherState) -> WeatherState:
     try:
-        print("Validating weather entities for route:", state["route"])
-        print(WeatherState)
         w = _normalize_entities(state["route"])
     except ValidationError:
         w = WeatherEntities()

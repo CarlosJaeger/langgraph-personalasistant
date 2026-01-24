@@ -1,22 +1,18 @@
-WEATHER_PARSE_PROMPT = """\
-Devuelve SOLO un JSON valido (sin markdown).
-Extrae intención y entidades para responder clima.
+WEATHER_PARSE_PROMPT = """Devuelve SOLO JSON.
 
-Formato:
-{{
-  "intent": "forecast",
-  "entities": {{
-    "location": string | null,
-    "date_range": "today" | "tomorrow" | "7d"
-  }},
-  "ask": [ ... ]
-}}
+Campos:
+- intent: "forecast"
+- entities:
+  - location: string|null
+  - date_range: "today"|"tomorrow"|"7d"
+- ask: lista vacía o ["location"]
 
 Reglas:
-- date_range: "mañana" => "tomorrow", "semana"/"7 dias" => "7d", default "today"
-- Si location no está claro: location=null y ask incluye "location"
+- "mañana" -> "tomorrow"
+- "semana" o "7 dias" -> "7d"
+- default date_range: "today"
+- Si location no es clara: location=null y ask=["location"]
 - Nunca inventes location.
 
-Mensaje usuario:
-{text}
+Texto: {text}
 """

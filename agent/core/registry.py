@@ -2,7 +2,6 @@ from typing import Protocol, Dict, Any, Optional
 # Protocolo para plugins de dominios con metodos parse y run.
 # El atributo domain identifica el dominio del plugin.
 
-
 class DomainPlugin(Protocol):
     domain: str
 
@@ -11,7 +10,6 @@ class DomainPlugin(Protocol):
 
     def run(self, meta_state: Dict[str, Any]) -> Dict[str, Any]:
         ...
-
 
 class DomainRegistry:
     def __init__(self):

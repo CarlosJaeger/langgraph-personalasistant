@@ -15,7 +15,6 @@ class SessionStore:
     def clear_active(self, user_id: str) -> None:
         raise NotImplementedError
 
-
 class InMemorySessionStore(SessionStore):
     def __init__(self):
         self._active: dict[str, Dict[str, Any]] = {}
